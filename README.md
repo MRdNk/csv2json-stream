@@ -11,6 +11,7 @@ var options = {
     delim : ',' // Defaults to comma (which includes double quote support), \t also supported
   , columns : ['Name', 'TwitterName'] // Array of column names, defaults to Column0 -> Column[n]
   , headers: true // First line is the columns headers / keys => headers wins over passed in columns
+  , underscoreHeaders: true // With headers, trim names and replace runs of spaces with underscores (default false)
   , outputArray: true // Whether to output the resulting json as an array of json objects or not, enclose in square brackets [defaults false]
 }
 ```

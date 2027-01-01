@@ -31,6 +31,14 @@ Row.prototype.parseToRow = function (data, delim, cb) {
 
 };
 
+function parseHeaders(line, opts) {
+  var headers = line.split(opts.delim);
+  if (!opts.underscoreHeaders) return headers;
+  return headers.map(function (name) {
+    return name.trim().replace(/ +/g, '_');
+  });
+}
+
 function csv2json (opts) {
 
   var that = this;
@@ -87,7 +95,7 @@ function csv2json (opts) {
 
       // if the first line is headers has been set
       if (that.headers && that.started === false) {
-        that.opts.columns = arr[0].split(that.opts.delim);
+        that.opts.columns = parseHeaders(arr[0], that.opts);
         i = 1;
         that.hasStarted();
       }
@@ -116,7 +124,7 @@ function csv2json (opts) {
 
     // if the first line is headers has been set
     if (that.headers && that.started === false) {
-      that.opts.columns = arr[0].split(that.opts.delim);
+      that.opts.columns = parseHeaders(arr[0], that.opts);
       i = 1;
       that.hasStarted();
     }
